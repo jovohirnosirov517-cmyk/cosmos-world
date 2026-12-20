@@ -3,580 +3,409 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Travel Beyond Earth</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
-    /* Butun sahifa uchun yulduzli osmon foni */
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: #03050a;
-      background-image:
-        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, transparent),
-        radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.8), transparent),
-        radial-gradient(1.5px 1.5px at 90px 40px, rgba(200, 230, 255, 0.9), transparent),
-        radial-gradient(1px 1px at 130px 80px, #ffffff, transparent),
-        radial-gradient(2px 2px at 160px 120px, rgba(255, 255, 255, 0.7), transparent),
-        radial-gradient(1px 1px at 200px 50px, #e0f7ff, transparent),
-        radial-gradient(1.5px 1.5px at 240px 150px, rgba(255, 255, 255, 0.6), transparent),
-        radial-gradient(1px 1px at 280px 90px, #ffffff, transparent);
-      background-size: 300px 200px;
-      background-attachment: fixed;
+      color: white;
+      font-family: sans-serif;
     }
 
     .hero {
       background-image: url("images/astronaut-planetary-system-space-suit-space-travel-stars-3840x2400-2465_-_Copy-ai-brush-removebg-3vnn8n7h 1.png");
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
-      min-height: 100vh;
+      height: 100vh;
+    }
+
+    /* Menyu va filtr hover///
+ */
+    nav a,
+    .team-list a {
+      transition: color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    nav a:hover {
+      color: #22d3ee;
+    }
+
+    .team-list a:hover {
+      color: #ffffff;
+      padding-left: 6px;
+    }
+
+    /* Tugmalar hover */
+    .btn {
+      background-color: #0891b2;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn:hover {
+      background-color: #06b6d4;
+      transform: scale(1.04);
+    }
+
+    .btn-outline,
+    .read-more {
+      border: 1px solid #22d3ee;
+      color: #22d3ee;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-outline:hover,
+    .read-more:hover {
+      background-color: #22d3ee;
+      color: #03050a;
+    }
+
+    /* Karta rasmlari hover */
+    .offer-card img,
+    .video-card img {
+      transition: transform 0.4s ease;
+    }
+
+    .offer-card:hover img,
+    .video-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Forma fokus */
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #22d3ee;
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="text-white">
+<body>
 
-  <!-- HERO SECTION -->
-  <section class="hero flex flex-col">
-    <header class="py-5 px-6">
-      <nav class="flex max-w-[1200px] mx-auto justify-between items-center">
-        <img class="object-cover w-[138px]" src="logo.png" alt="Logo" />
+  <!-- 1. HERO -->
+  <section id="home" class="hero flex flex-col">
+    <header class="p-6">
+      <nav class="w-[1200px] mx-auto flex justify-between items-center">
+        <img src="logo.png" alt="Travel Beyond Earth logotipi" class="w-32" />
 
-        <ul class="hidden md:flex text-slate-100 gap-8 items-center text-sm">
-          <li><a href="#" class="hover:text-cyan-400 transition">Home</a></li>
-          <li><a href="#" class="hover:text-cyan-400 transition">About</a></li>
-          <li><a href="#" class="hover:text-cyan-400 transition">Explore</a></li>
-          <li><a href="#" class="hover:text-cyan-400 transition">Blog</a></li>
-          <li><a href="#" class="hover:text-cyan-400 transition">About Us</a></li>
-          <li><a href="#" class="hover:text-cyan-400 transition">Contact</a></li>
+        <ul class="flex gap-8 items-center text-sm">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
           <li>
-            <button
-              class="bg-gradient-to-r from-cyan-700 to-cyan-800 text-white py-2.5 px-7 font-semibold rounded-full shadow-[0_0_25px_rgba(0,180,220,0.4)] hover:scale-105 hover:shadow-[0_0_35px_rgba(0,200,255,0.6)] transition-all duration-300 cursor-pointer"
-            >
-              Book Trip
-            </button>
+            <a href="#contact" class="btn px-6 py-2 rounded-full inline-block">Book Trip</a>
           </li>
         </ul>
       </nav>
     </header>
 
-    <div class="flex-1 flex items-center justify-center text-center px-6">
-      <h1 class="text-4xl md:text-6xl font-light text-slate-100 tracking-wide capitalize">
-        Travel Beyond Earth
-      </h1>
+    <div class="flex-1 flex items-center justify-center">
+      <h1 class="text-6xl font-light">Travel Beyond Earth</h1>
     </div>
   </section>
 
-  <!-- TAKE OFF SECTION -->
-  <section class="relative min-h-screen overflow-hidden flex items-center py-20">
-    <div class="max-w-[1200px] mx-auto w-full px-6 md:px-10 relative z-10">
-      <div class="max-w-[550px]">
-        <h2 class="text-white text-4xl md:text-5xl font-light mb-7">
-          Take Off Into the Stars
-        </h2>
+  <!-- 2. TAKE OFF -->
+  <section id="about" class="w-[1200px] mx-auto py-20 px-6 flex items-center justify-between gap-10">
+    <div class="w-1/2">
+      <h2 class="text-5xl font-light mb-6">Take Off Into the Stars</h2>
+      <p class="text-gray-300 text-sm mb-8">
+        Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis
+        molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla
+        accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus.
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Odit accusamus, exercitationem reprehenderit magnam
+        earum quidem labore? Excepturi voluptatum asperiores placeat maxime, id, assumenda dolorem accusantium
+        exercitationem quam voluptate, facilis quisquam. Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+        Reprehenderit, quasi.
+      </p>
 
-        <p class="text-slate-300 text-sm leading-relaxed mb-8">
-          Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis
-          molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla
-          accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus.
-          Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti
-          sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-          Praesent auctor purus luctus enim egestas, ac scelerisque ante pulvinar.
-          Donec ut rhoncus ex. Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur
-          vel bibendum lorem.
-        </p>
-
-        <div class="flex gap-5">
-          <button
-            class="text-cyan-400 border border-cyan-400 px-8 py-2.5 rounded-full hover:bg-cyan-400 hover:text-black transition cursor-pointer"
-          >
-            Details
-          </button>
-
-          <button
-            class="bg-gradient-to-r from-cyan-700 to-cyan-800 text-white py-2.5 px-8 font-semibold rounded-full shadow-[0_0_25px_rgba(0,180,220,0.4)] hover:scale-105 hover:shadow-[0_0_35px_rgba(0,200,255,0.6)] transition-all duration-300 cursor-pointer"
-          >
-            Launch
-          </button>
-        </div>
+      <div class="flex gap-4">
+        <button class="btn-outline px-8 py-2 rounded-full">Details</button>
+        <button class="btn px-8 py-2 rounded-full">Launch</button>
       </div>
     </div>
 
-    <img
-      class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[45%] max-w-[600px] pointer-events-none"
-      src="images/Group 1514.png"
-      alt="Planets"
-    />
+    <img src="images/Group 1514.png" alt="Koinotdagi sayyoralar jamlanmasi" class="w-[450px]" />
   </section>
 
-  <!-- FEATURES SECTION -->
-  <section class="py-24 px-6">
-    <div class="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-      <div class="flex flex-col items-start gap-3">
-        <img src="images/hugeicons_astronaut-02.png" alt="Feature 1" class="h-12 w-auto" />
-        <p class="text-white text-xl font-medium">Lorem, ipsum dolor.</p>
-        <p class="text-slate-400 text-sm">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-        </p>
-      </div>
+  <!-- 3. FEATURES -->
+  <section class="w-[1200px] mx-auto py-20 px-6 grid grid-cols-4 gap-8">
+    <div>
+      <img src="images/hugeicons_astronaut-02.png" alt="Astronavt ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
+    </div>
 
-      <div class="flex flex-col items-start gap-3">
-        <img src="images/Vector (4).png" alt="Feature 2" class="h-12 w-auto" />
-        <p class="text-white text-xl font-medium">Lorem, ipsum dolor.</p>
-        <p class="text-slate-400 text-sm">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-        </p>
-      </div>
+    <div>
+      <img src="images/Vector (4).png" alt="Kosmik afzallik ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
+    </div>
 
-      <div class="flex flex-col items-start gap-3">
-        <img src="images/Group 1518.png" alt="Feature 3" class="h-12 w-auto" />
-        <p class="text-white text-xl font-medium">Lorem, ipsum dolor.</p>
-        <p class="text-slate-400 text-sm">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-        </p>
-      </div>
+    <div>
+      <img src="images/Group 1518.png" alt="Parvoz tizimi ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
+    </div>
 
-      <div class="flex flex-col items-start gap-3">
-        <img src="images/Vector (1).png" alt="Feature 4" class="h-12 w-auto" />
-        <p class="text-white text-xl font-medium">Lorem, ipsum dolor.</p>
-        <p class="text-slate-400 text-sm">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-        </p>
-      </div>
+    <div>
+      <img src="images/Vector (1).png" alt="Xavfsizlik ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
     </div>
   </section>
 
-  <!-- TEAM SECTION -->
-  <section class="max-w-[1200px] mx-auto px-6 py-20 text-white">
-    <h2 class="text-2xl md:text-4xl font-light leading-snug mb-10">
+  <!-- 4. TEAM -->
+  <section class="w-[1200px] mx-auto py-20 px-6">
+    <h2 class="text-4xl font-light mb-10">
       The Astronauts of Our Adventure:<br />
       Meet the Team
     </h2>
 
-    <div class="flex flex-col md:flex-row gap-8 items-start">
-      <ul class="w-44 shrink-0 space-y-3 text-sm text-slate-300">
-        <li><a href="#" class="text-sky-400 font-medium">All</a></li>
-        <li><a href="#" class="hover:text-white transition">Zylaran Vexor</a></li>
-        <li><a href="#" class="hover:text-white transition">Threxis N'alor</a></li>
-        <li><a href="#" class="hover:text-white transition">Xylozar K'thar</a></li>
-        <li><a href="#" class="hover:text-white transition">Virok Tal'mor</a></li>
-        <li><a href="#" class="hover:text-white transition">Zarathis Or'dan</a></li>
-        <li><a href="#" class="hover:text-white transition">Ilithra Velon</a></li>
+    <div class="flex gap-8">
+      <ul class="team-list w-44 text-sm space-y-3 text-gray-300">
+        <li><a href="#" class="text-cyan-400">All</a></li>
+        <li><a href="#">Zylaran Vexor</a></li>
+        <li><a href="#">Threxis N'alor</a></li>
+        <li><a href="#">Xylozar K'thar</a></li>
+        <li><a href="#">Virok Tal'mor</a></li>
+        <li><a href="#">Zarathis Or'dan</a></li>
+        <li><a href="#">Ilithra Velon</a></li>
       </ul>
 
-      <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-        <div class="text-center">
-          <img
-            src="images/image.png"
-            alt="Zylaran Vexor"
-            class="w-full aspect-[10/11] object-cover rounded-xl mb-3"
-          />
-          <h3 class="text-sm font-medium">Zylaran Vexor</h3>
-          <p class="text-xs text-slate-400">Galactic Travel Director</p>
+      <div class="flex-1 grid grid-cols-4 gap-6 text-center">
+        <div>
+          <img src="images/image.png" alt="Zylaran Vexor portreti" class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Zylaran Vexor</h3>
+          <p class="text-xs text-gray-400">Galactic Travel Director</p>
         </div>
 
-        <div class="text-center">
-          <img
-            src="images/image (1).png"
-            alt="Threxis N'alor"
-            class="w-full aspect-[10/11] object-cover rounded-xl mb-3"
-          />
-          <h3 class="text-sm font-medium">Threxis N'alor</h3>
-          <p class="text-xs text-slate-400">Zero Gravity Specialist</p>
+        <div>
+          <img src="images/image (1).png" alt="Threxis N'alor portreti"
+            class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Threxis N'alor</h3>
+          <p class="text-xs text-gray-400">Zero Gravity Specialist</p>
         </div>
 
-        <div class="text-center">
-          <img
-            src="images/image (2).png"
-            alt="Xylozar K'thar"
-            class="w-full aspect-[10/11] object-cover rounded-xl mb-3"
-          />
-          <h3 class="text-sm font-medium">Xylozar K'thar</h3>
-          <p class="text-xs text-slate-400">Cosmic Expedition Leader</p>
+        <div>
+          <img src="images/image (2).png" alt="Xylozar K'thar portreti"
+            class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Xylozar K'thar</h3>
+          <p class="text-xs text-gray-400">Cosmic Expedition Leader</p>
         </div>
 
-        <div class="text-center">
-          <img
-            src="images/image (3).png"
-            alt="Virok Tal'mor"
-            class="w-full aspect-[10/11] object-cover rounded-xl mb-3"
-          />
-          <h3 class="text-sm font-medium">Virok Tal'mor</h3>
-          <p class="text-xs text-slate-400">Celestial Events Coordinator</p>
+        <div>
+          <img src="images/image (3).png" alt="Virok Tal'mor portreti"
+            class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Virok Tal'mor</h3>
+          <p class="text-xs text-gray-400">Celestial Events Coordinator</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 5. BEST OFFERS -->
+  <section id="explore" class="w-[1200px] mx-auto py-20 px-6">
+    <p class="text-cyan-400 text-xs uppercase mb-2">Best Offers</p>
+    <h2 class="text-3xl font-light mb-8">Explore Our Cosmic Adventures</h2>
 
+    <div class="flex gap-5 mb-5">
+      <div class="offer-card relative w-2/3 h-72 rounded-xl overflow-hidden">
+        <img src="image copy.png" alt="Suborbital Flight kapsulasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Suborbital Flight</p>
+            <p class="text-2xl font-bold">$500,000 <span class="text-xs text-cyan-400">1 hour</span></p>
+          </div>
+        </div>
+      </div>
 
-
-  <section class="max-w-[1200px] mx-auto px-6 py-20 text-white">
-  <p class="text-sky-400 text-xs uppercase tracking-widest mb-2">Best Offers</p>
-  <h2 class="text-3xl font-light mb-8">Explore Our Cosmic Adventures</h2>
-
-  <!-- 1-qator -->
-  <div class="flex flex-col md:flex-row gap-5 mb-5">
-    <div class="relative md:w-2/3 h-72 rounded-2xl overflow-hidden">
-      <img src="image copy.png" alt="" class="w-full h-full object-cover" />
-      <div class="absolute bottom-0 inset-x-0 p-5 bg-black/50">
-        <p class="text-sm">Suborbital Flight</p>
-        <p class="text-2xl font-bold">$500,000 <span class="text-xs text-sky-400 font-normal">1 hour</span></p>
+      <div class="offer-card relative w-1/3 h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763.png" alt="Orbital Adventure ko'rinishi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Orbital Adventure</p>
+            <p class="text-2xl font-bold">$2,000,000 <span class="text-xs text-cyan-400">3 days</span></p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="relative md:w-1/3 h-72 rounded-2xl overflow-hidden">
-      <img src="images/Rectangle 5763.png" alt="" class="w-full h-full object-cover" />
-      <div class="absolute bottom-0 inset-x-0 p-5 bg-black/50">
-        <p class="text-sm">Orbital Adventure</p>
-        <p class="text-2xl font-bold">$2,000,000 <span class="text-xs text-sky-400 font-normal">3 days</span></p>
+    <div class="grid grid-cols-3 gap-5">
+      <div class="offer-card relative h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763 (1).png" alt="Oyga qo'nish manzarasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Moon Landing</p>
+            <p class="text-2xl font-bold">$5,000,000 <span class="text-xs text-cyan-400">7 days</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-card relative h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763 (2).png" alt="Asteroid kamaridagi sayohat"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Asteroid Belt Adventure</p>
+            <p class="text-2xl font-bold">$9,000,000 <span class="text-xs text-cyan-400">8 days</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-card relative h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763 (3).png" alt="Kometa ortidan ekspeditsiya"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Comet Chase Expedition</p>
+            <p class="text-2xl font-bold">$12,000,000 <span class="text-xs text-cyan-400">12 days</span></p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 2-qator -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-    <div class="relative h-72 rounded-2xl overflow-hidden">
-      <img src="images/Rectangle 5763 (1).png" alt="" class="w-full h-full object-cover" />
-      <div class="absolute bottom-0 inset-x-0 p-5 bg-black/50">
-        <p class="text-sm">Moon Landing</p>
-        <p class="text-2xl font-bold">$5,000,000 <span class="text-xs text-sky-400 font-normal">7 days</span></p>
-      </div>
-    </div>
-
-    <div class="relative h-72 rounded-2xl overflow-hidden">
-      <img src="images/Rectangle 5763 (2).png" alt="" class="w-full h-full object-cover" />
-      <div class="absolute bottom-0 inset-x-0 p-5 bg-black/50">
-        <p class="text-sm">Asteroid Belt Adventure</p>
-        <p class="text-2xl font-bold">$9,000,000 <span class="text-xs text-sky-400 font-normal">8 days</span></p>
-      </div>
-    </div>
-
-    <div class="relative h-72 rounded-2xl overflow-hidden">
-      <img src="images/Rectangle 5763 (3).png" alt="" class="w-full h-full object-cover" />
-      <div class="absolute bottom-0 inset-x-0 p-5 bg-black/50">
-        <p class="text-sm">Comet Chase Expedition</p>
-        <p class="text-2xl font-bold">$12,000,000 <span class="text-xs text-sky-400 font-normal">12 days</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-<section
-  class="relative max-w-6xl mx-auto px-6 py-16 md:py-24 text-white overflow-hidden space-y-20 md:space-y-28"
-  style="background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);"
->
-  <!-- 01 -->
-  <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-    <!-- Rasm -->
-    <div class="w-full md:w-1/2 flex justify-center">
-      <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full p-1 border-4 border-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.4)] overflow-hidden">
+  <!-- 6. COSMIC ESSENTIALS -->
+  <section class="w-[1200px] mx-auto py-20 px-6 space-y-20">
+    <div class="flex items-center gap-12">
+      <div class="w-1/2 flex justify-center">
         <img
           src="images/astronaut-galaxy-space-suit-dream-triangle-butterflies-3840x2160-8085-removebg-preview (1) 2.png"
-          alt="Choose Your Space Adventure"
-          class="w-full h-full object-cover rounded-full"
-        />
+          alt="Galaktikadagi astronavt" class="w-72 h-72 object-cover rounded-full border-4 border-cyan-400" />
+      </div>
+      <div class="w-1/2">
+        <p class="text-cyan-400 text-xs uppercase mb-2">01 — Cosmic Essentials</p>
+        <h2 class="text-4xl font-light mb-4">Choose Your Space Adventure!</h2>
+        <p class="text-gray-300 text-sm mb-6">
+          Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
+          tellus.
+        </p>
+        <a href="#" class="read-more px-5 py-2 rounded-full text-xs">Read more →</a>
       </div>
     </div>
 
-    <!-- Matn -->
-    <div class="w-full md:w-1/2 relative">
-      <span class="absolute -top-12 -left-4 md:-left-10 text-8xl md:text-9xl font-bold text-white/10 select-none pointer-events-none">
-        01
-      </span>
-      <div class="relative z-10">
-        <p class="text-xs tracking-[0.2em] text-cyan-400 uppercase mb-2">
-          Cosmic Essentials
+    <div class="flex items-center gap-12">
+      <div class="w-1/2">
+        <p class="text-cyan-400 text-xs uppercase mb-2">02 — Cosmic Essentials</p>
+        <h2 class="text-4xl font-light mb-4">Prepare for Launch!</h2>
+        <p class="text-gray-300 text-sm mb-6">
+          Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
+          tellus.
         </p>
-        <h2 class="text-3xl md:text-4xl font-light mb-5 leading-tight">
-          Choose Your Space<br />Adventure!
-        </h2>
-        <p class="text-sm text-slate-300 leading-relaxed mb-6">
-          Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
-        </p>
-        <a
-          href="#"
-          class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 text-xs hover:bg-cyan-500/20 transition"
-        >
-          Read more  <span>&rarr;</span>
-        </a>
+        <a href="#" class="read-more px-5 py-2 rounded-full text-xs">Read more →</a>
       </div>
-    </div>
-  </div>
-
-  <!-- 02 -->
-  <div class="flex flex-col md:flex-row-reverse items-center gap-10 md:gap-16">
-    <!-- Rasm -->
-    <div class="w-full md:w-1/2 flex justify-center">
-      <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full p-1 border-4 border-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.4)] overflow-hidden">
-        <img
-          src="images/02222_transparent_Craiyon 1.png"
-          alt="Prepare for Launch"
-          class="w-full h-full object-cover rounded-full"
-        />
+      <div class="w-1/2 flex justify-center">
+        <img src="images/02222_transparent_Craiyon 1.png" alt="Parvozga tayyorgarlik tasviri"
+          class="w-72 h-72 object-cover rounded-full border-4 border-cyan-400" />
       </div>
     </div>
 
-    <!-- Matn -->
-    <div class="w-full md:w-1/2 relative">
-      <span class="absolute -top-12 -left-4 md:-left-10 text-8xl md:text-9xl font-bold text-white/10 select-none pointer-events-none">
-        02
-      </span>
-      <div class="relative z-10">
-        <p class="text-xs tracking-[0.2em] text-cyan-400 uppercase mb-2">
-          Cosmic Essentials
-        </p>
-        <h2 class="text-3xl md:text-4xl font-light mb-5 leading-tight">
-          Prepare for Launch!
-        </h2>
-        <p class="text-sm text-slate-300 leading-relaxed mb-6">
-          Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
-        </p>
-        <a
-          href="#"
-          class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 text-xs hover:bg-cyan-500/20 transition"
-        >
-          Read more <span>&rarr;</span>
-        </a>
+    <div class="flex items-center gap-12">
+      <div class="w-1/2 flex justify-center">
+        <img src="images/IMG_5149-removebg-preview 1.png" alt="Kosmosga ko'tarilish tasviri"
+          class="w-72 h-72 object-cover rounded-full border-4 border-cyan-400" />
       </div>
-    </div>
-  </div>
-
-  <!-- 03 -->
-  <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-    <!-- Rasm -->
-    <div class="w-full md:w-1/2 flex justify-center">
-      <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full p-1 border-4 border-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.4)] overflow-hidden">
-        <img
-          src="images/IMG_5149-removebg-preview 1.png"
-          alt="Blast Off and Explore the Cosmos"
-          class="w-full h-full object-cover rounded-full"
-        />
-      </div>
-    </div>
-
-    <!-- Matn -->
-    <div class="w-full md:w-1/2 relative">
-      <span class="absolute -top-12 -left-4 md:-left-10 text-8xl md:text-9xl font-bold text-white/10 select-none pointer-events-none">
-        03
-      </span>
-      <div class="relative z-10">
-        <p class="text-xs tracking-[0.2em] text-cyan-400 uppercase mb-2">
-          Cosmic Essentials
-        </p>
-        <h2 class="text-3xl md:text-4xl font-light mb-5 leading-tight">
-          Blast Off and Explore the<br />Cosmos
-        </h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
+      <div class="w-1/2">
+        <p class="text-cyan-400 text-xs uppercase mb-2">03 — Cosmic Essentials</p>
+        <h2 class="text-4xl font-light mb-4">Blast Off and Explore the Cosmos</h2>
+        <p class="text-gray-300 text-sm">
+          Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
+          tellus.
         </p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- 7. VIDEO GUIDE -->
+  <section id="blog" class="w-[1200px] mx-auto py-20 px-6">
+    <h2 class="text-4xl font-light mb-10">
+      A Visual Guide to Cosmic<br />
+      Exploration
+    </h2>
 
-
-
-
-<section
-  class="relative max-w-6xl mx-auto px-6 py-12 md:py-16 text-white overflow-hidden"
-  style="background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);"
->
-  <!-- Sarlavha -->
-  <h2 class="text-3xl md:text-4xl font-light leading-tight mb-10">
-    A Visual Guide to Cosmic<br />
-    Exploration
-  </h2>
-
-  <!-- Video kartalar -->
-  <div class="space-y-6">
-    <!-- 1 -->
-    <a
-      href="#"
-      class="group relative block h-52 sm:h-60 md:h-64 rounded-2xl overflow-hidden border border-white/10"
-    >
-      <img
-        src="images/Sub Container.png"
-        alt="The Future of Space Tourism: What to Expect"
-        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
-
-      <div class="relative z-10 h-full p-5 md:p-7 flex flex-col justify-end">
-        <div class="flex items-end justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <span class="mt-1 w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
+    <div class="space-y-6">
+      <a href="#" class="video-card relative block h-60 rounded-xl overflow-hidden border border-gray-700">
+        <img src="images/Sub Container.png" alt="Kosmik turizm kelajagi videosi muqovasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-5 bg-black/70 flex justify-between items-center">
             <div>
-              <h3 class="text-sm md:text-base font-medium">
-                The Future of Space Tourism: What to Expect
-              </h3>
-              <p class="text-xs text-slate-300">
-                Morem ipsum dolor sit amet, consectetur adipiscing elit.
-              </p>
+              <h3 class="text-base">The Future of Space Tourism: What to Expect</h3>
+              <p class="text-xs text-gray-300">Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
             </div>
+            <span class="text-xs text-gray-300">2.30 min</span>
           </div>
-          <span class="text-xs text-slate-300 shrink-0">2.30 min</span>
         </div>
-      </div>
-    </a>
+      </a>
 
-    <!-- 2 -->
-    <a
-      href="#"
-      class="group relative block h-52 sm:h-60 md:h-64 rounded-2xl overflow-hidden border border-white/10"
-    >
-      <img
-        src="images/Sub Container (1).png"
-        alt="Top 10 Destinations in the Cosmos You Must Visit"
-        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
-
-      <div class="relative z-10 h-full p-5 md:p-7 flex flex-col justify-end">
-        <div class="flex items-end justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <span class="mt-1 w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
+      <a href="#" class="video-card relative block h-60 rounded-xl overflow-hidden border border-gray-700">
+        <img src="images/Sub Container (1).png" alt="Koinotdagi 10 manzil videosi muqovasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-5 bg-black/70 flex justify-between items-center">
             <div>
-              <h3 class="text-sm md:text-base font-medium">
-                Top 10 Destinations in the Cosmos You Must Visit
-              </h3>
-              <p class="text-xs text-slate-300">
-                Porem ipsum dolor sit amet, consectetur adipiscing elit.
-              </p>
+              <h3 class="text-base">Top 10 Destinations in the Cosmos You Must Visit</h3>
+              <p class="text-xs text-gray-300">Porem ipsum dolor sit amet, consectetur adipiscing elit.</p>
             </div>
+            <span class="text-xs text-gray-300">4.30 min</span>
           </div>
-          <span class="text-xs text-slate-300 shrink-0">4.30 min</span>
         </div>
-      </div>
-    </a>
+      </a>
 
-    <!-- 3 -->
-    <a
-      href="#"
-      class="group relative block h-52 sm:h-60 md:h-64 rounded-2xl overflow-hidden border border-white/10"
-    >
-      <img
-        src="images/Sub Container (2).png"
-        alt="The Science Behind Space Travel: How We Make It Safe"
-        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
-
-      <div class="relative z-10 h-full p-5 md:p-7 flex flex-col justify-end">
-        <div class="flex items-end justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <span class="mt-1 w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
+      <a href="#" class="video-card relative block h-60 rounded-xl overflow-hidden border border-gray-700">
+        <img src="images/Sub Container (2).png" alt="Kosmik sayohat xavfsizligi videosi muqovasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-5 bg-black/70 flex justify-between items-center">
             <div>
-              <h3 class="text-sm md:text-base font-medium">
-                The Science Behind Space Travel: How We Make It Safe
-              </h3>
-              <p class="text-xs text-slate-300">
-                Morem ipsum dolor sit amet, consectetur adipiscing elit.
-              </p>
+              <h3 class="text-base">The Science Behind Space Travel: How We Make It Safe</h3>
+              <p class="text-xs text-gray-300">Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
             </div>
+            <span class="text-xs text-gray-300">5.30 min</span>
           </div>
-          <span class="text-xs text-slate-300 shrink-0">5.30 min</span>
         </div>
-      </div>
-    </a>
-  </div>
+      </a>
+    </div>
+  </section>
 
-  <!-- Pastki tugma -->
-  <div class="mt-6 flex justify-end">
-    <a
-      href="#"
-      class="px-5 py-2 rounded-full border border-sky-500/40 bg-sky-500/10 text-sky-300 text-xs hover:bg-sky-500/20 transition"
-    >
-      Watch more...
-    </a>
-  </div>
-</section>
+  <!-- 8. BOOKING FORM -->
+  <section id="contact" class="w-[1200px] mx-auto py-20 px-6 flex items-center gap-12">
+    <div class="w-1/2">
+      <h2 class="text-4xl font-light mb-6">Book Your Cosmic Journey Now</h2>
+      <p class="text-xs text-gray-300 mb-4">Traveler Details:</p>
 
+      <form class="space-y-4">
+        <input type="text" placeholder="Full Name"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <input type="text" placeholder="Contact info"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <input type="text" placeholder="Destination"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <input type="number" min="1" placeholder="Number of passengers"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <textarea rows="4" placeholder="Special Requests"
+          class="w-full p-4 rounded-xl bg-gray-900 border border-gray-600 text-sm"></textarea>
 
-<section
-  class="relative max-w-6xl mx-auto px-6 py-14 md:py-20 text-white overflow-hidden"
-  style="background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);"
->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-    <!-- Форма -->
-    <div>
-      <h2 class="text-3xl md:text-4xl font-light mb-8">
-        Book Your Cosmic Journey Now
-      </h2>
-
-      <p class="text-xs text-slate-300 mb-4">
-        Traveler Details:
-      </p>
-
-      <form action="#" method="post" class="space-y-4">
-        <input
-          type="text"
-          placeholder="Full Name"
-          class="w-full px-5 py-3 rounded-full bg-white/5 border border-white/25 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
-        />
-
-        <input
-          type="text"
-          placeholder="Contact info"
-          class="w-full px-5 py-3 rounded-full bg-white/5 border border-white/25 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
-        />
-
-        <input
-          type="text"
-          placeholder="Destination"
-          class="w-full px-5 py-3 rounded-full bg-white/5 border border-white/25 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
-        />
-
-        <input
-          type="number"
-          min="1"
-          placeholder="Number of passengers"
-          class="w-full px-5 py-3 rounded-full bg-white/5 border border-white/25 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
-        />
-
-        <textarea
-          rows="4"
-          placeholder="Special Requests"
-          class="w-full px-5 py-4 rounded-3xl bg-white/5 border border-white/25 text-sm text-white placeholder:text-slate-400 resize-none focus:outline-none focus:border-cyan-400"
-        ></textarea>
-
-        <button
-          type="submit"
-          class="w-full py-3 rounded-full text-sm font-medium text-white shadow-[0_0_25px_rgba(14,165,233,0.35)] hover:opacity-95 transition"
-          style="background: linear-gradient(90deg, #075985 0%, #0284c7 50%, #083344 100%);"
-        >
-          Contact me
-        </button>
+        <button type="submit" class="btn w-full py-3 rounded-full text-sm">Contact me</button>
       </form>
     </div>
 
-    <!-- Иллюстрация -->
-    <div class="flex justify-center">
-      <img
-        src="images/moon.png"
-        alt="Cosmic Journey Sphere"
-        class="w-900 sm:w-206 lg:w-[460px] aspect-square object-contain drop-shadow-[0_0_405px_rgba(56,189,248,0.25)]"
-      />
+    <div class="w-1/2 flex justify-center">
+      <img src="images/moon.png" alt="Kosmik sayohat oy illyustratsiyasi" class="max-w-[809px]" />
     </div>
-  </div>
-</section>
+  </section>
+
 </body>
+
 </html>
